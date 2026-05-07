@@ -1,0 +1,12 @@
+<div class="bg-white rounded-xl shadow-md overflow-hidden cursor-pointer hover:shadow-xl transition duration-200"
+    (click)="verDetalhe()">
+    <img [src]="filme.poster.includes('None') ? 'https://placehold.co/500x750?text=Sem+Poster' : filme.poster"
+        [alt]="filme.titulo" class="w-full h-64 object-cover" />
+    <div class="p-4">
+        <h3 class="font-bold text-gray-800 truncate">{{ filme.titulo }}</h3>
+        <div class="flex items-center justify-between mt-2">
+            <span class="text-sm text-gray-500">{{ filme.ano }}</span>
+            <span class="text-sm font-semibold text-yellow-500">⭐ {{ filme.avaliacao | number:'1.1-1' }}</span>
+        </div>
+    </div>
+</div>

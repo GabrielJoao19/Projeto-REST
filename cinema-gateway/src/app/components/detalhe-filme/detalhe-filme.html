@@ -1,0 +1,63 @@
+<div class="min-h-screen bg-gray-100 p-8">
+
+    <button (click)="voltar()" class="mb-6 text-blue-500 hover:underline">
+        ← Voltar
+    </button>
+
+    @if (carregando()) {
+    <p class="text-center text-gray-500">Carregando...</p>
+    }
+
+    @if (!carregando() && filme()) {
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden">
+        <div class="flex flex-col md:flex-row">
+
+            <!-- Poster -->
+            <img [src]="filme().poster" [alt]="filme().titulo" class="w-full md:w-72 object-cover" />
+
+            <!-- Infos -->
+            <div class="p-8 flex flex-col gap-4">
+                <h1 class="text-3xl font-bold text-gray-800">{{ filme().titulo }}</h1>
+
+                <div class="flex flex-wrap gap-2">
+                    @for (genero of filme().generos; track genero) {
+                    <span class="bg-blue-100 text-blue-600 text-xs px-3 py-1 rounded-full">
+                        {{ genero }}
+                    </span>
+                    }
+                </div>
+
+                <p class="text-gray-600 leading-7">{{ filme().sinopse }}</p>
+
+                <div class="flex gap-6 flex-wrap">
+                    <div>
+                        <p class="text-xs text-gray-400">Ano</p>
+                        <p class="font-semibold text-gray-800">{{ filme().ano }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-400">Duração</p>
+                        <p class="font-semibold text-gray-800">{{ filme().duracao }} min</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-400">TMDB</p>
+                        <p class="font-semibold text-yellow-500">⭐ {{ filme().avaliacao_tmdb | number:'1.1-1' }}</p>
+                    </div>
+                    @if (filme().avaliacao_imdb) {
+                    <div>
+                        <p class="text-xs text-gray-400">IMDb</p>
+                        <p class="font-semibold text-yellow-500">⭐ {{ filme().avaliacao_imdb }}</p>
+                    </div>
+                    }
+                    @if (filme().avaliacao_rotten) {
+                    <div>
+                        <p class="text-xs text-gray-400">Rotten Tomatoes</p>
+                        <p class="font-semibold text-red-500">🍅 {{ filme().avaliacao_rotten }}</p>
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+
+</div>
